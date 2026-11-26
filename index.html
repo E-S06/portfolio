@@ -2,997 +2,261 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emmanuel Solademi — Web Designer & Developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emmanuel Solademi — Design & Security</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root{
+  --bg:#05060B;--text:#F3F4FA;--muted:#A0A4B8;--faint:#6A6E85;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.16);--edge2:rgba(255,255,255,.08);
+  --l:#FF4FA3;--r:#19E3FF;
+  --disp:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body[data-v=web]{--r:#FF9F43}
+body[data-v=sec]{--l:#19E3FF;--r:#2B6BFF}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:12px}
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aura i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(110px);opacity:.46;transition:background 1s}
+.aura i:first-child{left:-26vmax;top:-18vmax;background:var(--l)}
+.aura i:last-child{right:-26vmax;bottom:-22vmax;background:var(--r)}
+.aura::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.12) 1px,transparent 0) 0 0/26px 26px;mask-image:radial-gradient(circle at 50% 45%,#000,transparent 75%)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 70px -34px rgba(0,0,0,.8)}
 
-  :root {
-    --bg: #0A0A0A;
-    --surface: #111111;
-    --border: #1E1E1E;
-    --accent: #C8F135;
-    --accent2: #FF4D4D;
-    --text: #F0F0F0;
-    --muted: #6B6B6B;
-    --font-display: 'Syne', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
+/* top corners */
+.corner{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.who{left:18px;display:flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;border-radius:999px;font:500 13px var(--disp);text-decoration:none}
 
-  html { scroll-behavior: smooth; }
+.hire{right:18px;padding:11px 22px;border-radius:999px;background:var(--text);color:var(--bg);font:600 14px var(--body);text-decoration:none;transition:.3s}
+.hire:hover{transform:scale(1.05)}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+/* dock */
+.dock{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;gap:4px;padding:8px;border-radius:999px}
+.dock button{display:flex;align-items:center;gap:0;height:50px;min-width:50px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;transition:background .3s,color .3s}
+.dock button:hover{color:var(--text);background:var(--glass2)}
+.dock svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock span{max-width:0;overflow:hidden;white-space:nowrap;font:600 14px var(--body);transition:max-width .4s,margin .4s}
+.dock button[aria-current=page]{background:var(--text);color:var(--bg)}
+.dock button[aria-current=page] span{max-width:100px;margin-left:10px}
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 48px;
-    background: rgba(10,10,10,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-  }
-  .nav-logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    background: var(--accent);
-    color: #0A0A0A !important;
-    padding: 8px 20px;
-    border-radius: 4px;
-    font-weight: 600 !important;
-  }
-  .nav-cta:hover { opacity: 0.85; }
+/* views */
+.view{display:none;min-height:100svh;padding:96px 18px 130px;animation:in .55s cubic-bezier(.2,.8,.2,1)}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:scale(.985) translateY(12px)}to{opacity:1;transform:none}}
+.inner{width:min(1160px,100%);margin-inline:auto}
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 0 48px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .hero-bg canvas { position: absolute; inset: 0; }
-  .hero-eyebrow {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
-  }
-  .hero-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(40px, 12vw, 120px);
-    line-height: 0.92;
-    letter-spacing: -0.03em;
-    margin-bottom: 32px;
-  }
-  .hero-name .line-2 { color: var(--muted); }
-  .hero-desc {
-    font-size: 17px;
-    font-weight: 300;
-    color: var(--muted);
-    max-width: 480px;
-    line-height: 1.7;
-    margin-bottom: 40px;
-  }
-  .hero-desc strong { color: var(--text); font-weight: 500; }
-  .hero-ctas { display: flex; gap: 16px; align-items: center; }
-  .btn-primary {
-    background: var(--accent);
-    color: #0A0A0A;
-    padding: 14px 32px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 14px;
-    text-decoration: none;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    border-radius: 4px;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-  .btn-ghost {
-    color: var(--muted);
-    font-size: 14px;
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
-  .hero-scroll {
-    position: absolute;
-    bottom: 40px; right: 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .hero-scroll-line {
-    width: 1px;
-    height: 48px;
-    background: linear-gradient(to bottom, transparent, var(--muted));
-    animation: scrollLine 2s ease-in-out infinite;
-  }
-  @keyframes scrollLine {
-    0%, 100% { transform: scaleY(1); opacity: 0.4; }
-    50% { transform: scaleY(1.2); opacity: 0.9; }
-  }
+/* home split */
+#home{padding:0}
+#home.on{display:flex;height:100svh;gap:14px;padding:84px 14px 100px}
+.slab{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,48px);border:1px solid var(--edge);text-align:left;cursor:pointer;overflow:hidden;transition:flex .7s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.slab:hover{flex:1.55;border-color:rgba(255,255,255,.34)}
+.slab::before{content:"";position:absolute;inset:0;opacity:.55;transition:opacity .5s}
+.slab:hover::before{opacity:.9}
+.slab.d::before{background:radial-gradient(90% 70% at 15% 100%,var(--l),transparent 70%)}
+.slab.s::before{background:radial-gradient(90% 70% at 85% 100%,var(--r),transparent 70%)}
+.slab>*{position:relative}
+.slab small{font-size:14px;color:var(--muted);margin-bottom:14px;max-width:320px}
+.slab h2{font:700 clamp(38px,6.4vw,100px)/.95 var(--disp);letter-spacing:-.05em;margin-bottom:26px}
+.slab .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.slab .arr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge);background:var(--glass);transition:.4s;font-size:20px;color:var(--text)}
+.slab:hover .arr{background:var(--text);color:var(--bg);transform:rotate(-45deg)}
 
-  /* STATS BAR */
-  .stats-bar {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    padding: 32px 48px;
-    gap: 0;
-  }
-  .stat-item {
-    flex: 1;
-    padding: 0 40px;
-    border-right: 1px solid var(--border);
-  }
-  .stat-item:first-child { padding-left: 0; }
-  .stat-item:last-child { border-right: none; }
-  .stat-number {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 40px;
-    letter-spacing: -0.03em;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 400;
-  }
 
-  /* SECTION COMMONS */
-  section { padding: 100px 48px; }
-  .section-eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-  .section-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(36px, 4vw, 56px);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    margin-bottom: 56px;
-  }
-  .section-title em { color: var(--muted); font-style: normal; }
 
-  /* WORK */
-  #work { border-top: 1px solid var(--border); }
-  .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-  }
-  .project-card {
-    background: var(--surface);
-    padding: 48px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: background 0.3s;
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-  .project-card:hover { background: #161616; }
-  .project-card.featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .project-tag {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-  .project-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 28px;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
-  }
-  .project-desc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-  .project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tech-badge {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-  .project-mockup {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    aspect-ratio: 16/9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 32px;
-    color: var(--border);
-    letter-spacing: -0.02em;
-    position: relative;
-    overflow: hidden;
-  }
-  .mockup-green { border-color: #1a3a0a; color: #1a3a0a; }
-  .mockup-green::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 30% 50%, rgba(200,241,53,0.08) 0%, transparent 60%);
-  }
-  .mockup-red { border-color: #3a0a0a; color: #3a0a0a; }
-  .mockup-red::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 70% 50%, rgba(255,77,77,0.08) 0%, transparent 60%);
-  }
-  .mockup-text {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-  }
-  .mockup-text .brand { font-size: 36px; color: var(--text); margin-bottom: 4px; }
-  .mockup-text .sub { font-family: var(--font-body); font-size: 12px; font-weight: 300; color: var(--muted); }
-  .project-arrow {
-    position: absolute;
-    top: 48px; right: 48px;
-    width: 36px; height: 36px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted);
-    font-size: 16px;
-    transition: border-color 0.2s, color 0.2s, transform 0.2s;
-  }
-  .project-card:hover .project-arrow {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: rotate(45deg);
-  }
+/* page heads */
+.ph h1{font:700 clamp(36px,7vw,92px)/.95 var(--disp);letter-spacing:-.05em;margin-bottom:14px}
+.ph p{color:var(--muted);max-width:520px;margin-bottom:38px}
 
-  /* SKILLS */
-  #skills {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .skills-layout {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 80px;
-  }
-  .skills-intro {
-    font-size: 16px;
-    color: var(--muted);
-    line-height: 1.8;
-  }
-  .skills-intro p + p { margin-top: 16px; }
-  .skills-intro strong { color: var(--text); font-weight: 500; }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-  }
-  .skill-group {
-    background: var(--bg);
-    padding: 32px;
-  }
-  .skill-group-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.05em;
-    margin-bottom: 16px;
-    color: var(--text);
-  }
-  .skill-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .skill-list li {
-    font-size: 13px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .skill-list li::before {
-    content: '';
-    width: 4px;
-    height: 4px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+/* showcase */
+.show{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+.list{display:flex;flex-direction:column;gap:6px;padding:10px}
+.list button{display:block;text-align:left;border:0;background:none;padding:15px 18px;border-radius:20px;cursor:pointer;color:var(--muted);transition:.3s;position:relative}
+.list button b{display:block;font:500 15px var(--disp);letter-spacing:-.02em;color:var(--text);margin-bottom:2px}
+.list button span{font-size:13px}
+.list button:hover{background:var(--glass)}
+.list button[aria-selected=true]{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
+.list button[aria-selected=true]::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--r);box-shadow:0 0 14px var(--r)}
+.stage{padding:14px;position:sticky;top:90px}
+.mock{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--edge2);transition:background .5s}
+.mock .bar{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;gap:7px;padding:0 16px;background:rgba(0,0,0,.3)}
+.mock .bar u{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.mock .bar s{margin-left:12px;flex:1;max-width:300px;height:16px;border-radius:8px;background:rgba(255,255,255,.1);font:400 11px/16px var(--body);text-decoration:none;padding:0 10px;color:var(--muted);overflow:hidden;white-space:nowrap}
+.mock .nm{font:700 clamp(26px,4vw,52px)/1 var(--disp);letter-spacing:-.04em;text-align:center;padding:20px}
+.mock .nm small{display:block;font:400 14px var(--body);letter-spacing:0;opacity:.7;margin-top:12px}
+.info{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;padding:26px 14px 12px;animation:in .45s}
+.info h3{font:500 clamp(22px,2.6vw,30px)/1.15 var(--disp);letter-spacing:-.03em;margin-bottom:12px}
+.info .k{font-size:13px;color:var(--r);font-weight:600;margin-bottom:8px}
+.info p{color:var(--muted);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
+.tags span{font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--edge2);background:var(--glass);color:var(--muted)}
+.visit{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:14px 26px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;text-decoration:none;transition:.3s}
+.visit:hover{transform:translateY(-2px)}
+.visit.off{background:var(--glass2);color:var(--muted);pointer-events:none;border:1px dashed var(--edge)}
+.note{margin-top:16px;padding:22px 28px;border-style:dashed;color:var(--muted);font-size:14.5px;border-radius:22px}
+.note b{color:var(--text);font-weight:600}
 
-  /* ABOUT */
-  #about { border-top: 1px solid var(--border); }
-  .about-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-  .about-text p {
-    font-size: 16px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 20px;
-  }
-  .about-text p strong { color: var(--text); font-weight: 500; }
-  .about-sidebar { display: flex; flex-direction: column; gap: 24px; }
-  .sidebar-block {
-    border: 1px solid var(--border);
-    padding: 24px;
-    border-radius: 4px;
-  }
-  .sidebar-block-title {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-  .sidebar-block p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-  .sidebar-block a { color: var(--text); }
+/* about / contact */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bento>div{padding:32px}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 3}.b4{grid-column:span 3}
+.bento h2{font:500 clamp(22px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin-bottom:16px}
+.bento p{color:var(--muted);margin-bottom:12px;max-width:60ch}.bento p strong{color:var(--text);font-weight:600}
+.bento h3{font:500 16px var(--disp);margin-bottom:16px}
+.bento .pair{display:grid;gap:14px;font-size:15px}.pair small{display:block;color:var(--faint);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:13.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--edge2);background:var(--glass);color:var(--muted)}
+.b4 .chips span{border-color:rgba(25,227,255,.3)}
+.mailbox{text-align:center;padding:clamp(40px,8vw,110px) 24px}
+.mailbox h1{font:700 clamp(38px,8vw,110px)/.95 var(--disp);letter-spacing:-.05em;margin-bottom:22px}
+.mailbox p{color:var(--muted);max-width:420px;margin:0 auto 34px}
+.mailbox .visit{font-size:clamp(14px,2.4vw,19px);word-break:break-all;margin:0 0 14px}
+.mailbox .alt{display:block;color:var(--muted);font-size:14px}.mailbox .alt:hover{color:var(--text)}
 
-  /* CONTACT */
-  #contact {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    text-align: center;
-  }
-  .contact-inner { max-width: 640px; margin: 0 auto; }
-  .contact-big {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(48px, 7vw, 96px);
-    letter-spacing: -0.04em;
-    line-height: 0.95;
-    margin-bottom: 32px;
-  }
-  .contact-big .accent { color: var(--accent); }
-  .contact-desc {
-    font-size: 16px;
-    color: var(--muted);
-    margin-bottom: 40px;
-    line-height: 1.7;
-  }
-  .contact-email {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--text);
-    text-decoration: none;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 4px;
-    transition: opacity 0.2s;
-  }
-  .contact-email:hover { opacity: 0.7; }
-
-  /* FOOTER */
-  footer {
-    padding: 32px 48px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  footer p { font-size: 13px; color: var(--muted); }
-  .footer-links { display: flex; gap: 24px; }
-  .footer-links a {
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-links a:hover { color: var(--text); }
-
-  /* ANIMATIONS */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* HAMBURGER MENU */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 4px;
-    background: none;
-    border: none;
-  }
-  .hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--text);
-    transition: all 0.3s;
-    transform-origin: center;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 61px; left: 0; right: 0;
-    background: rgba(10,10,10,0.98);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    z-index: 99;
-    padding: 24px;
-    flex-direction: column;
-    gap: 0;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 500;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    transition: color 0.2s;
-  }
-  .mobile-menu a:last-child { border-bottom: none; color: var(--accent); font-weight: 700; }
-  .mobile-menu a:hover { color: var(--text); }
-
-  /* TABLET */
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
-    .hero { padding: 100px 24px 64px; min-height: 100svh; }
-    .hero-name { font-size: 56px; }
-    .hero-scroll { display: none; }
-    section { padding: 64px 24px; }
-    .stats-bar { padding: 24px; flex-wrap: wrap; gap: 24px; }
-    .stat-item { border-right: none; padding: 0; flex: 1 1 40%; }
-    .projects-grid { grid-template-columns: 1fr; gap: 2px; }
-    .project-card.featured { grid-column: 1; grid-template-columns: 1fr; gap: 32px; }
-    .project-card { padding: 32px; }
-    .project-mockup { display: none; }
-    .skills-layout { grid-template-columns: 1fr; gap: 40px; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .about-layout { grid-template-columns: 1fr; gap: 40px; }
-    footer { flex-direction: column; gap: 16px; text-align: center; }
-    .section-title { font-size: 36px; margin-bottom: 36px; }
-    .contact-big { font-size: 56px; }
-  }
-
-  /* MOBILE */
-  @media (max-width: 480px) {
-    nav { padding: 14px 20px; }
-    .hero { padding: 90px 20px 56px; }
-    .hero-name { font-size: 36px; line-height: 1.05; margin-bottom: 20px; }
-    .hero-eyebrow { font-size: 11px; margin-bottom: 16px; }
-    .hero-desc { font-size: 15px; margin-bottom: 32px; }
-    .hero-ctas { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .btn-primary { width: 100%; text-align: center; padding: 16px 24px; font-size: 13px; }
-    .btn-ghost { font-size: 14px; }
-
-    .stats-bar { padding: 20px; gap: 16px; }
-    .stat-item { flex: 1 1 100%; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
-    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .stat-number { font-size: 32px; }
-
-    section { padding: 56px 20px; }
-    .section-eyebrow { font-size: 10px; }
-    .section-title { font-size: 30px; margin-bottom: 28px; }
-
-    .project-card { padding: 24px; }
-    .project-name { font-size: 22px; }
-    .project-desc { font-size: 13px; }
-    .project-arrow { top: 24px; right: 24px; width: 30px; height: 30px; font-size: 14px; }
-    .tech-badge { font-size: 10px; padding: 3px 8px; }
-
-    .skills-grid { grid-template-columns: 1fr; }
-    .skill-group { padding: 24px; }
-
-    .about-text p { font-size: 15px; }
-    .sidebar-block { padding: 20px; }
-
-    .contact-big { font-size: 40px; margin-bottom: 20px; }
-    .contact-desc { font-size: 15px; }
-    .contact-email { font-size: 15px; word-break: break-all; }
-
-    footer { padding: 24px 20px; }
-    .footer-links { gap: 16px; }
-  }
-
-  /* GOLD FEATURED BADGE */
-  .gold-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-    color: #1a1200;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 2px;
-    margin-bottom: 14px;
-    box-shadow: 0 0 16px rgba(212,175,55,0.35);
-  }
-  .gold-badge::before {
-    content: '★';
-    font-size: 10px;
-  }
-  .project-card.gold-featured {
-    border: 1px solid rgba(212,175,55,0.3);
-    box-shadow: 0 0 40px rgba(212,175,55,0.08);
-    background: linear-gradient(135deg, #0f0e09 0%, #111111 100%);
-  }
-  .project-card.gold-featured:hover {
-    background: linear-gradient(135deg, #131109 0%, #161616 100%);
-    box-shadow: 0 0 60px rgba(212,175,55,0.15);
-  }
-  .mockup-gold { border-color: #2a2000; }
-  .mockup-gold::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 50%, rgba(212,175,55,0.1) 0%, transparent 70%);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fade-up { transition: none; }
-    .hero-scroll-line { animation: none; }
-  }
+@media(max-width:900px){
+  #home.on{flex-direction:column}
+  .slab,.slab:hover{flex:1}
+  .slab h2{font-size:clamp(34px,11vw,64px);margin-bottom:14px}
+  
+  .show{grid-template-columns:1fr}
+  .list{flex-direction:row;overflow-x:auto;padding:8px;scrollbar-width:none;border-radius:24px}
+  .list button{flex:none;padding:12px 18px}.list button span{display:none}.list button[aria-selected=true]::after{display:none}
+  .stage{position:static}.info{grid-template-columns:1fr}
+  .b1,.b2,.b3,.b4{grid-column:span 6}
+  
+}
+@media(max-width:480px){.dock button{padding:0 13px;min-width:46px;height:46px}.dock button[aria-current=page] span{max-width:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.br{display:none}
+.grp{font:600 12px var(--body);color:var(--faint);padding:14px 18px 4px}
+.grp:first-child{padding-top:6px}
+.mailbox .alt{display:inline-block;margin-top:6px;padding:12px 22px;border:1px solid var(--edge);border-radius:999px;background:var(--glass)}
+.mailbox .visit{margin-bottom:12px}
+.who{font:500 13px var(--disp);padding:10px 18px}
+@media(max-width:900px){
+  .grp{display:none}
+  #home.on{padding:76px 12px calc(96px + env(safe-area-inset-bottom,0px));gap:12px}
+  .slab{padding:22px;justify-content:space-between;min-height:0}
+  .slab small{max-width:none;margin:0}
+  .slab h2{font-size:clamp(32px,10.5vw,56px);margin:0 0 4px}
+  .br{display:block}
+  .slab .row{align-self:stretch}
+  .slab .arr{width:44px;height:44px;font-size:17px}
+  .who{font-size:12px;padding:11px 15px}
+  .hire{padding:10px 18px;font-size:13px}
+}
+@media(max-height:660px){.slab small{display:none}}
 </style>
 </head>
-<body>
+<body data-v="home">
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
 
-<nav>
-  <div class="nav-logo">ES<span>.</span></div>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+<a class="corner who glass" href="#home">Emmanuel Solademi</a>
+<a class="corner hire" href="https://wa.me/2349058565683?text=Hello%20Emmanuel%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Hire me</a>
+
+<main>
+<section class="view on" id="home" aria-label="Home">
+  <button class="slab glass d" data-go="web"><small>Wedding sites, church sites, business sites and web apps that look premium and work.</small><h2>Web<br>design</h2><div class="row"><span>30+ projects delivered</span><i class="arr">→</i></div></button>
+  <button class="slab glass s" data-go="sec"><small>Beginner cybersecurity, so the sites I build are safer.</small><h2>Cyber&shy;<span class="br"></span>security</h2><div class="row"><span>Beginner projects on GitHub</span><i class="arr">→</i></div></button>
+</section>
+
+<section class="view" id="web" aria-label="Web design work"><div class="inner">
+  <div class="ph"><h1>Web design</h1><p>Newest first, with RentiSafe pinned on top. Pick a project to preview it, then visit the live site.</p></div>
+  <div class="show"><div class="list glass" role="tablist" aria-label="Web projects" data-set="web"></div><div class="stage glass" data-set="web"></div></div>
+</div></section>
+
+<section class="view" id="sec" aria-label="Cybersecurity work"><div class="inner">
+  <div class="ph"><h1>Cybersecurity</h1><p>Beginner tasks and practice work, hosted on my GitHub for now.</p></div>
+  <div class="show"><div class="list glass" role="tablist" aria-label="Security projects" data-set="sec"></div><div class="stage glass" data-set="sec"></div></div>
+</div></section>
+
+<section class="view" id="about" aria-label="About"><div class="inner">
+  <div class="ph"><h1>About</h1></div>
+  <div class="bento">
+    <div class="glass b1"><h2>I build websites people trust, and I’m learning to protect them.</h2>
+      <p>I’m <strong>Emmanuel Solademi</strong>, a web designer and developer in Nigeria. In <strong>4+ years</strong> I’ve delivered <strong>30+ projects</strong>: weddings, churches, businesses, brands and a full web app.</p>
+      <p>I design and build every site myself, so the look you approve is the site you get. I focus on pages that read well on a phone and make it easy for visitors to act, whether that’s registering for a wedding, booking a session or placing an order.</p>
+      <p>I’m also a <strong>beginner in cybersecurity</strong>, building my skills on GitHub so the sites I make are safer as well as better looking.</p></div>
+    <div class="glass b2"><h3>Details</h3><div class="pair"><div><small>Location</small>Nigeria, remote worldwide</div><div><small>Open to</small>Full-time roles, freelance and long-term clients</div><div><small>GitHub</small><a href="https://github.com/E-S06" target="_blank" rel="noopener">github.com/E-S06</a></div><div><small>WhatsApp</small><a href="https://wa.me/2349058565683?text=Hello%20Emmanuel%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">09058565683</a></div></div></div>
+    <div class="glass b3"><h3>Design and build</h3><div class="chips"><span>UI/UX design</span><span>Visual identity</span><span>Wedding and event sites</span><span>Church and business sites</span><span>Website rebuilds</span><span>E-commerce pages</span><span>Web apps</span><span>Animation</span><span>Order forms and tracking</span><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>WordPress</span><span>Elementor</span><span>Framer</span></div></div>
+    <div class="glass b4"><h3>Security (beginner)</h3><div class="chips"><span>Web app security basics</span><span>Authentication</span><span>Access control</span><span>Practice tasks on GitHub</span></div></div>
+  </div>
+</div></section>
+
+<section class="view" id="contact" aria-label="Contact"><div class="inner">
+  <div class="mailbox glass"><h1>Let’s build something.</h1><p>Message me on WhatsApp for the fastest reply, or send an email.</p>
+    <a class="visit" href="https://wa.me/2349058565683?text=Hello%20Emmanuel%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+    <a class="alt" href="mailto:solademiemmanuel@gmail.com">solademiemmanuel@gmail.com</a></div>
+</div></section>
+</main>
+
+<nav class="dock glass" aria-label="Main menu" id="dock">
+  <button data-go="home" title="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button data-go="web" title="Web design"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg><span>Web design</span></button>
+  <button data-go="sec" title="Cybersecurity"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.100 7.500-9.500V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Security</span></button>
+  <button data-go="about" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>About</span></button>
+  <button data-go="contact" title="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg><span>Contact</span></button>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#work" class="menu-link">Work</a>
-  <a href="#skills" class="menu-link">Skills</a>
-  <a href="#about" class="menu-link">About</a>
-  <a href="#contact" class="menu-link">Hire Me →</a>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"><canvas id="particleCanvas"></canvas></div>
-  <div class="hero-eyebrow">Available for new projects</div>
-  <h1 class="hero-name">
-    <div>Emmanuel</div>
-    <div class="line-2">Solademi</div>
-  </h1>
-  <p class="hero-desc">
-    Web Designer & Developer crafting <strong>high-conversion landing pages</strong>, immersive brand experiences, and <strong>production-ready WordPress builds</strong> — from concept to live.
-  </p>
-  <div class="hero-ctas">
-    <a href="#work" class="btn-primary">View Work</a>
-    <a href="#contact" class="btn-ghost">Let's talk →</a>
-  </div>
-  <div class="hero-scroll">
-    <div class="hero-scroll-line"></div>
-    Scroll
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat-item fade-up">
-    <div class="stat-number">3+</div>
-    <div class="stat-label">Years designing & building</div>
-  </div>
-  <div class="stat-item fade-up" style="transition-delay:0.1s">
-    <div class="stat-number">15+</div>
-    <div class="stat-label">Projects delivered</div>
-  </div>
-  <div class="stat-item fade-up" style="transition-delay:0.2s">
-    <div class="stat-number">100%</div>
-    <div class="stat-label">Production-ready output</div>
-  </div>
-  <div class="stat-item fade-up" style="transition-delay:0.3s">
-    <div class="stat-number">∞</div>
-    <div class="stat-label">Attention to detail</div>
-  </div>
-</div>
-
-<!-- WORK -->
-<section id="work">
-  <div class="section-eyebrow">Selected Work</div>
-  <h2 class="section-title">Projects that <em>ship</em></h2>
-
-  <div class="projects-grid">
-
-    <!-- RENTISAFE: GOLD FEATURED -->
-    <a class="project-card featured gold-featured fade-up" href="https://www.rentisafe.com.ng/" target="_blank" rel="noopener">
-      <div>
-        <div class="gold-badge">Flagship Project</div>
-        <div class="project-tag">Full-Stack Web App · PropTech · Nigeria</div>
-        <div class="project-name">RentiSafe — Verified Student Housing</div>
-        <p class="project-desc">A fully functional web application that lets Nigerian university students browse NIN-verified hostels around LAUTECH and pay securely through escrow. Funds are held and only released to agents after students confirm key handover via OTP — eliminating accommodation scams entirely. Built with auth, admin approval flows, escrow payment logic, and agent verification.</p>
-        <div class="project-tech">
-          <span class="tech-badge">Full-Stack App</span>
-          <span class="tech-badge">Escrow Payments</span>
-          <span class="tech-badge">OTP Handover</span>
-          <span class="tech-badge">NIN Verification</span>
-          <span class="tech-badge">Auth System</span>
-          <span class="tech-badge">Admin Dashboard</span>
-        </div>
-      </div>
-      <div class="project-mockup mockup-gold">
-        <div class="mockup-text">
-          <div class="brand" style="color:#D4AF37;">RentiSafe</div>
-          <div class="sub">Verified Student Housing</div>
-        </div>
-      </div>
-      <div class="project-arrow" style="border-color:rgba(212,175,55,0.3);color:#D4AF37;">↗</div>
-    </a>
-
-    <!-- FAVOUR JESUPEMI PORTFOLIO -->
-    <a class="project-card fade-up" href="https://jesupemifavour-a11y.github.io/portfolio/#portfolio" target="_blank" rel="noopener">
-      <div class="project-tag">Client Project · Brand Design Portfolio</div>
-      <div class="project-name">Favour Jésùpémi — Brand Designer Portfolio</div>
-      <p class="project-desc">Full portfolio website for a brand designer and strategist — filterable project gallery across identity, campaigns, social content, and events, animated stats ticker, testimonials section, and a WhatsApp-connected contact flow. Built and deployed on GitHub Pages.</p>
-      <div class="project-tech">
-        <span class="tech-badge">HTML/CSS/JS</span>
-        <span class="tech-badge">GitHub Pages</span>
-        <span class="tech-badge">Filterable Gallery</span>
-        <span class="tech-badge">Responsive</span>
-        <span class="tech-badge">WhatsApp CTA</span>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <!-- CRYPT-12 -->
-    <a class="project-card fade-up" href="https://crypt-12.framer.website/" target="_blank" rel="noopener">
-      <div class="project-tag">Client Project · Crypto / Web3</div>
-      <div class="project-name">Crypt-12 — Crypto Platform</div>
-      <p class="project-desc">Modern AI-powered crypto platform for tracking, managing, and growing digital assets. Full multi-section site with animated UI, live market data display, security features, and a polished dark-theme design built in Framer.</p>
-      <div class="project-tech">
-        <span class="tech-badge">Framer</span>
-        <span class="tech-badge">UI Design</span>
-        <span class="tech-badge">Web3</span>
-        <span class="tech-badge">Animation</span>
-        <span class="tech-badge">Responsive</span>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <!-- VIMEX TEA -->
-    <a class="project-card fade-up" href="https://greenharbs.com/vimex-tea/" target="_blank" rel="noopener">
-      <div class="project-tag">Client Project · E-commerce</div>
-      <div class="project-name">Green Harbs — Vimex Herbal Tea</div>
-      <p class="project-desc">Conversion-focused landing page for a herbal tea product line — built on the same Elementor Canvas system as the DIM Capsule page, with integrated order forms, custom HTML widget sections, and a dedicated thank-you page flow.</p>
-      <div class="project-tech">
-        <span class="tech-badge">WordPress</span>
-        <span class="tech-badge">Elementor</span>
-        <span class="tech-badge">Fluent Forms</span>
-        <span class="tech-badge">WP Mail SMTP</span>
-        <span class="tech-badge">Custom HTML</span>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <!-- HAYZON HERBAL TEA -->
-    <a class="project-card fade-up" href="https://greenharbs.com/hayzon-herbal-tea/" target="_blank" rel="noopener">
-      <div class="project-tag">Client Project · E-commerce</div>
-      <div class="project-name">Green Harbs — Hayzon Herbal Tea</div>
-      <p class="project-desc">Sales landing page for another Green Harbs herbal tea product — custom-built with HTML, CSS, JavaScript, and Elementor. Designed to drive conversions with a clean product-focused layout and integrated order flow.</p>
-      <div class="project-tech">
-        <span class="tech-badge">HTML/CSS/JS</span>
-        <span class="tech-badge">Elementor</span>
-        <span class="tech-badge">WordPress</span>
-        <span class="tech-badge">Responsive</span>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-    <!-- DIM CAPSULE -->
-    <a class="project-card featured fade-up" href="https://greenharbs.com/dim-capsule-for-men/" target="_blank" rel="noopener">
-      <div>
-        <div class="project-tag">Client Project · E-commerce</div>
-        <div class="project-name">Green Harbs — Maxherb DIM Capsule</div>
-        <p class="project-desc">Full end-to-end landing page for a herbal supplement brand. 13 custom sections, three-tier pricing, WhatsApp social proof, integrated order form with thank-you redirect, and Facebook Pixel tracking — built entirely in Elementor with custom HTML/JS.</p>
-        <div class="project-tech">
-          <span class="tech-badge">WordPress</span>
-          <span class="tech-badge">Elementor</span>
-          <span class="tech-badge">FormLayer</span>
-          <span class="tech-badge">Facebook Pixel</span>
-          <span class="tech-badge">Custom JS</span>
-          <span class="tech-badge">PHP</span>
-        </div>
-      </div>
-      <div class="project-mockup mockup-green">
-        <div class="mockup-text">
-          <div class="brand">Green Harbs</div>
-          <div class="sub">Maxherb DIM Capsule</div>
-        </div>
-      </div>
-      <div class="project-arrow">↗</div>
-    </a>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="skills-layout">
-    <div>
-      <div class="section-eyebrow">Capabilities</div>
-      <h2 class="section-title" style="margin-bottom:32px">What I <em>bring</em></h2>
-      <div class="skills-intro">
-        <p>I design <strong>and</strong> build — which means your vision doesn't get lost in translation between a designer and a developer. What gets designed, gets shipped.</p>
-        <p>From bold visual identities to pixel-perfect Elementor builds with real backend logic — I handle the full stack of a client-facing web project.</p>
-      </div>
-    </div>
-    <div class="skills-grid fade-up">
-      <div class="skill-group">
-        <div class="skill-group-name">Design</div>
-        <ul class="skill-list">
-          <li>UI / UX Design</li>
-          <li>Visual Identity</li>
-          <li>Adobe Photoshop</li>
-          <li>Adobe Illustrator</li>
-          <li>Figma</li>
-          <li>Canva</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-name">Development</div>
-        <ul class="skill-list">
-          <li>HTML / CSS / JavaScript</li>
-          <li>WordPress & Elementor</li>
-          <li>Framer</li>
-          <li>GSAP Animations</li>
-          <li>Canvas / Three.js</li>
-          <li>PHP (header/theme)</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-name">Integrations</div>
-        <ul class="skill-list">
-          <li>Facebook Pixel</li>
-          <li>Form builders & CRM</li>
-          <li>Custom JS tracking</li>
-          <li>Thank-you page flows</li>
-          <li>WhatsApp social proof</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-name">Workflow</div>
-        <ul class="skill-list">
-          <li>Client discovery & brief</li>
-          <li>Responsive-first builds</li>
-          <li>Cross-browser testing</li>
-          <li>Fast turnaround</li>
-          <li>Direct communication</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-eyebrow">About</div>
-  <div class="about-layout fade-up">
-    <div class="about-text">
-      <h2 class="section-title" style="margin-bottom:32px">Designer who <em>codes.</em><br>Developer who <em>designs.</em></h2>
-      <p>I'm Emmanuel Solademi — a freelance web designer and developer based in Nigeria. I build landing pages, brand sites, and web experiences that look premium and actually convert.</p>
-      <p>My background spans both <strong>visual design</strong> (Adobe suite, Figma, brand identity) and <strong>frontend development</strong> (WordPress, Elementor, custom HTML/CSS/JS). That means I can take a project from initial concept all the way to a live, tracked, conversion-ready site — without needing a handoff.</p>
-      <p>I'm currently expanding into <strong>cybersecurity</strong> — building a deeper understanding of the web stack I design and build on every day.</p>
-    </div>
-    <div class="about-sidebar">
-      <div class="sidebar-block">
-        <div class="sidebar-block-title">Location</div>
-        <p>Nigeria — available for remote work worldwide</p>
-      </div>
-      <div class="sidebar-block">
-        <div class="sidebar-block-title">Currently</div>
-        <p>Open to full-time roles, freelance contracts, and long-term client relationships</p>
-      </div>
-      <div class="sidebar-block">
-        <div class="sidebar-block-title">Portfolio</div>
-        <p><a href="https://emmanuelsolademiportfolio.framer.website" target="_blank">emmanuelsolademiportfolio.framer.website ↗</a></p>
-      </div>
-      <div class="sidebar-block">
-        <div class="sidebar-block-title">Contact</div>
-        <p><a href="mailto:solademiemmanuel@gmail.com">solademiemmanuel@gmail.com</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="section-eyebrow">Get In Touch</div>
-    <div class="contact-big fade-up">
-      Let's<br>build<br><span class="accent">something.</span>
-    </div>
-    <p class="contact-desc">Got a project, a role, or just want to talk shop? My inbox is open.</p>
-    <a href="mailto:solademiemmanuel@gmail.com" class="contact-email">solademiemmanuel@gmail.com</a>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 Emmanuel Solademi</p>
-  <div class="footer-links">
-    <a href="https://emmanuelsolademiportfolio.framer.website" target="_blank">Portfolio</a>
-    <a href="mailto:solademiemmanuel@gmail.com">Email</a>
-  </div>
-</footer>
-
 <script>
-  // Particle canvas
-  const canvas = document.getElementById('particleCanvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  for (let i = 0; i < 60; i++) {
-    particles.push({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: Math.random() * 1.5 + 0.3,
-      dx: (Math.random() - 0.5) * 0.3,
-      dy: (Math.random() - 0.5) * 0.3,
-      a: Math.random() * 0.5 + 0.1
+(function(){
+  var GH='https://github.com/E-S06/codealpha_tasks';
+  var D={
+    web:[
+      {gr:'Pinned',t:'RentiSafe',k:'Pinned · Flagship web app',n:'RentiSafe',s:'Verified student housing',g:'radial-gradient(circle at 30% 20%,#8a6615,#1b1405 72%)',c:'#F6DC8E',u:'https://www.rentisafe.com.ng/',d:'Students near LAUTECH browse NIN-verified hostels and pay through escrow. The money is released to the agent only after the student confirms key handover with an OTP. Includes sign-in, admin approval flows and agent verification.',x:['Full-stack app','Escrow payments','OTP handover','NIN verification','Admin dashboard']},
+      {gr:'Wedding websites',t:'The Royalty ’26',k:'Wedding website',n:'The Royalty ’26',s:'Halleluyah & Ibukunoluwa',g:'linear-gradient(135deg,#3d2a5a,#14101c)',c:'#EBDDFB',u:'https://akinyinkaomikunle.com/theroyalty26/',d:'A full wedding website: the couple’s story, photo gallery, event schedule with directions and calendar links, guest registration with an access card, gift details, a wishes wall and a Q&A.',x:['Guest registration','Access card','Gallery','Countdown','Wishes wall','Q&A']},
+      {gr:'Wedding websites',t:'The Beloved ’26',k:'Wedding website',n:'The Beloved ’26',s:'Folakemi & Akinyinka',g:'linear-gradient(135deg,#43461f,#15160a)',c:'#EBDDA2',u:'https://akinyinkaomikunle.com/thebeloved26/',d:'Wedding website opened with a tap-the-seal intro. Includes the couple’s story, gallery, scratch-to-reveal venue cards, invitation download, wishes wall, gift details and RSVP.',x:['Seal intro','Scratch-to-reveal','Invitation download','Wishes wall','RSVP']},
+      {gr:'Wedding websites',t:'Put a Ring on It',k:'Wedding website',n:'Put a Ring on It',s:'Wedding invitation site',g:'linear-gradient(135deg,#5a2638,#160c12)',c:'#FBD9E3',u:'https://akinyinkaomikunle.com/putaringonit/',d:'A wedding invitation website that gives guests the event details in one place.',x:['Wedding site','Responsive']},
+      {gr:'Church websites',t:'Counselling Page',k:'Church website',n:'Counselling',s:'Prophet Omikunle Live',g:'linear-gradient(135deg,#1f2a5c,#090b1c)',c:'#F3D88E',u:'https://prophetomikunlelive.com/counselling/',d:'Counselling page for a church ministry website.',x:['Church site','Responsive']},
+      {gr:'Website rebuilds',t:'Dominion Home Care',k:'Website rebuild',n:'Dominion Home Care',s:'Home care company',g:'linear-gradient(135deg,#0f4a52,#071518)',u:'https://www.dominionhomecareal.com/',d:'A full rebuild of a home care company’s website.',x:['Website rebuild','Responsive']},
+      {gr:'Brands and e-commerce',t:'Favour Jésùpémi',k:'Client · Brand designer portfolio',n:'Favour Jésùpémi',s:'Brand designer portfolio',g:'linear-gradient(135deg,#4a1a38,#12121f)',u:'https://jesupemifavour-a11y.github.io/portfolio/#portfolio',d:'Filterable gallery across identity, campaigns, social content and events, with an animated stats ticker, testimonials and a WhatsApp contact flow.',x:['GitHub Pages','Filterable gallery','WhatsApp CTA','Responsive']},
+      {gr:'Brands and e-commerce',t:'Crypt-12',k:'Client · Crypto and Web3',n:'Crypt-12',s:'Crypto platform',g:'linear-gradient(135deg,#123069,#0a0f22)',u:'https://crypt-12.framer.website/',d:'AI-powered crypto platform site with animated UI, live market data display, security features and a polished dark theme, built in Framer.',x:['Framer','UI design','Web3','Animation']},
+      {gr:'Brands and e-commerce',t:'Vimex Herbal Tea',k:'Client · E-commerce',n:'Vimex Tea',s:'Green Harbs',g:'linear-gradient(135deg,#0f4a31,#08150f)',u:'https://greenharbs.com/vimex-tea/',d:'Conversion-focused landing page for a herbal tea line, with order forms, custom sections and a dedicated thank-you page flow.',x:['WordPress','Elementor','Fluent Forms','WP Mail SMTP']},
+      {gr:'Brands and e-commerce',t:'Hayzon Herbal Tea',k:'Client · E-commerce',n:'Hayzon Tea',s:'Green Harbs',g:'linear-gradient(135deg,#5a3d17,#150f08)',u:'https://greenharbs.com/hayzon-herbal-tea/',d:'Sales landing page with a clean product-focused layout and an integrated order flow.',x:['Elementor','WordPress','Order flow','Responsive']},
+      {gr:'Brands and e-commerce',t:'Maxherb DIM Capsule',k:'Client · E-commerce',n:'Maxherb DIM',s:'Green Harbs',g:'linear-gradient(135deg,#0d4a54,#08141a)',u:'https://greenharbs.com/dim-capsule-for-men/',d:'End-to-end landing page with 13 custom sections, three-tier pricing, WhatsApp social proof, an order form with thank-you redirect and Facebook Pixel tracking.',x:['WordPress','Elementor','Facebook Pixel','Order flow']}
+    ],
+    sec:[
+      {gr:'',t:'Security tasks',k:'Beginner · GitHub',n:'Security tasks',s:'github.com/E-S06/codealpha_tasks',g:'linear-gradient(135deg,#0a3a4a,#070b18)',u:GH,b:'View on GitHub ↗',d:'My beginner cybersecurity tasks and practice work, hosted on GitHub for now. More projects and write-ups will be added as I finish them.',x:['Beginner','GitHub','Practice tasks']}
+    ]
+  };
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function mount(key){
+    var list=document.querySelector('.list[data-set='+key+']'),stage=document.querySelector('.stage[data-set='+key+']'),items=D[key],last=null,h='';
+    items.forEach(function(p,i){
+      if(p.gr&&p.gr!==last){h+='<div class="grp">'+esc(p.gr)+'</div>'}last=p.gr;
+      h+='<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'"><b>'+esc(p.t)+'</b><span>'+esc(p.k)+'</span></button>';
     });
+    list.innerHTML=h;
+    function draw(i){
+      var p=items[i];
+      stage.innerHTML='<div class="mock" style="background:'+p.g+'"><div class="bar"><u></u><u></u><u></u><s>'+esc(p.u.replace(/^https?:\/\//,''))+'</s></div><div class="nm"'+(p.c?' style="color:'+p.c+'"':'')+'>'+esc(p.n)+'<small>'+esc(p.s)+'</small></div></div>'+
+      '<div class="info"><div><div class="k">'+esc(p.k)+'</div><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><a class="visit" href="'+p.u+'" target="_blank" rel="noopener">'+(p.b||'Visit live site ↗')+'</a></div><div class="tags">'+p.x.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div></div>';
+    }
+    list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;list.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});draw(+b.dataset.i)});
+    draw(0);
   }
+  mount('web');mount('sec');
 
-  function drawParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(200, 241, 53, ${p.a})`;
-      ctx.fill();
-      p.x += p.dx;
-      p.y += p.dy;
-      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-    });
-    requestAnimationFrame(drawParticles);
+  var views=['home','web','sec','about','contact'];
+  function go(v){
+    if(views.indexOf(v)<0)v='home';
+    views.forEach(function(n){document.getElementById(n).classList.toggle('on',n===v)});
+    document.body.dataset.v=v;
+    document.querySelectorAll('#dock button').forEach(function(b){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+    window.scrollTo(0,0);
   }
-  drawParticles();
-
-  // Hamburger menu
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]');
+    if(t){location.hash=t.dataset.go==='home'?'home':t.dataset.go}
   });
-  document.querySelectorAll('.menu-link').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    });
-  });
-
-  // Fade-up on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  // Also trigger stat bar on load
-  setTimeout(() => {
-    document.querySelectorAll('.stats-bar .fade-up').forEach(el => el.classList.add('visible'));
-  }, 400);
+  window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
+  go(location.hash.slice(1));
+})();
 </script>
 </body>
 </html>
